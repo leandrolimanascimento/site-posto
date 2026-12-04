@@ -1,0 +1,18 @@
+{
+  "_como_usar": "Cada novidade aparece sozinha no site a partir da data indicada (horario de Brasilia). Para incluir uma nova: copiar a arte para img/novidades/ e acrescentar um item aqui. Sem publicar de novo o resto do site.",
+  "itens": [
+    { "data": "2026-11-28", "titulo": "Quem mora no Araguaia", "texto": "Os bichos que dividem o rio com a gente.", "imagem": "img/novidades/p7_bichos_1.jpg" },
+    { "data": "2026-11-30", "titulo": "O Araguaia está enchendo", "texto": "A cheia chegou e as praias ficam submersas até o fim da Piracema.", "imagem": "img/novidades/p8_cheia_1.jpg" },
+    { "data": "2026-12-02", "titulo": "Quem cuida do rio na Piracema", "texto": "Com o @bpmoa.pmgo na fiscalização.", "imagem": "img/novidades/p9_bpmoa_1.jpg" },
+    { "data": "2026-12-03", "titulo": "Aves do Araguaia", "texto": "Cinco vizinhos de penas que você vê na estrada.", "imagem": "img/novidades/p15_aves_1.jpg" },
+    { "data": "2026-12-05", "titulo": "Carregue em Aruanã", "texto": "Carregador rápido de 30 kW e de 22 kW, 24 horas.", "imagem": "img/novidades/p10_eletrico.jpg" },
+    { "data": "2026-12-06", "titulo": "Onça-pintada, a dona da mata", "texto": "A maior felina das Américas.", "imagem": "img/novidades/p19_onca_1.jpg" },
+    { "data": "2026-12-07", "titulo": "Fim de tarde no Araguaia", "texto": "Pôr do sol na beira do rio.", "imagem": "img/novidades/p11_psd_1.jpg" },
+    { "data": "2026-12-09", "titulo": "Vai viajar no fim de ano?", "texto": "Checklist da viagem. Abrimos em horário normal em 24/12, 25/12, 31/12 e 01/01.", "imagem": "img/novidades/p12_fimdeano_1.jpg" },
+    { "data": "2026-12-10", "titulo": "Na beira do Araguaia", "texto": "O Posto do Pescador de Aruanã.", "imagem": "img/novidades/p16_posto_aruana.jpg" },
+    { "data": "2026-12-12", "titulo": "Faltam 79 dias para a pesca voltar", "texto": "A Piracema vai até 28 de fevereiro.", "imagem": "img/novidades/p13_contagem.jpg" },
+    { "data": "2026-12-13", "titulo": "Luiz Alves à beira do rio", "texto": "Um passeio pela vila.", "imagem": "img/novidades/p20_luizalves_1.jpg" },
+    { "data": "2026-12-14", "titulo": "Peixe na mesa, sem pesca no rio", "texto": "Sabores do Araguaia. Na Piracema, a pesca está proibida.", "imagem": "img/novidades/p17_sabores_1.jpg" },
+    { "data": "2026-12-15", "titulo": "Aruanã à beira do rio", "texto": "A cidade vista de perto.", "imagem": "img/novidades/p18_aruana_1.jpg" }
+  ]
+}
