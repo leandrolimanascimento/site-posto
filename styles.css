@@ -18,7 +18,7 @@ a{color:inherit}
 .topo nav a:hover{color:var(--verde-pescador)}
 
 .hero{position:relative;min-height:min(78vh,720px);display:flex;align-items:center;padding:60px 5vw;
-  background:linear-gradient(90deg,rgba(0,0,0,.62),rgba(0,0,0,.25) 60%,rgba(0,0,0,0)),url(img/hero.jpg) center 60%/cover;color:#fff}
+  background:linear-gradient(90deg,rgba(0,0,0,.62),rgba(0,0,0,.25) 60%,rgba(0,0,0,0)),var(--foto,url(img/topo/t02.jpg)) center 60%/cover;color:#fff}
 .hero-txt{max-width:640px}
 .hero-pre{text-transform:uppercase;letter-spacing:.14em;font-size:13px;font-weight:600;color:var(--amarelo-sol);margin:0 0 10px}
 .hero h1{font-size:clamp(32px,5vw,56px);line-height:1.12;text-shadow:0 2px 12px rgba(0,0,0,.35)}
@@ -88,7 +88,7 @@ a{color:inherit}
   .topo-logo img{height:40px}
   .topo nav a[href="#contato"]{display:none}
   .hero{min-height:min(82vh,700px);
-    background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.35) 70%,rgba(0,0,0,.15)),url(img/hero.jpg) center 60%/cover}
+    background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.35) 70%,rgba(0,0,0,.15)),var(--foto,url(img/topo/t02.jpg)) center 60%/cover}
   .hero-sub{font-size:16px}
   .sec{padding:52px 5vw}
 }

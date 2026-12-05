@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Baskerville:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=1">
+<link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
 
@@ -33,8 +33,80 @@
       <a class="btn btn-claro" href="https://www.instagram.com/postodopescador_rioaraguaia/" target="_blank" rel="noopener">Instagram</a>
     </div>
   </div>
-  <p class="credito">Foto: @aruana360</p>
+  <p class="credito" id="credito-topo">Foto: @aruana360</p>
 </section>
+<script>
+// Foto do topo: sorteia uma a cada abertura, sem repetir a da visita anterior.
+// Estação pelo mês de Brasília: cheia = novembro a abril; seca = maio a outubro.
+// Entram as fotos "todas" (pôr do sol, aves, fauna) + as da estação do momento.
+// Para incluir foto nova: salvar em img/topo/ e acrescentar aqui [arquivo, perfil do crédito, estação].
+(function () {
+  var FOTOS = [
+    ["t01.jpg","aruana360","todas"],
+    ["t02.jpg","aruana360","todas"],
+    ["t03.jpg","aruana360","todas"],
+    ["t04.jpg","aruana360","todas"],
+    ["t05.jpg","aruana360","todas"],
+    ["t06.jpg","aruana360","todas"],
+    ["t07.jpg","aruana360","todas"],
+    ["t08.jpg","aruana360","todas"],
+    ["t09.jpg","luizalves.la","todas"],
+    ["t10.jpg","luizalves.la","todas"],
+    ["t11.jpg","luizalves.la","todas"],
+    ["t12.jpg","luizalves.la","todas"],
+    ["t13.jpg","luizalves.la","todas"],
+    ["t14.jpg","luizalves.la","todas"],
+    ["t15.jpg","luizalves.la","todas"],
+    ["t16.jpg","luizalves.la","todas"],
+    ["t17.jpg","aruanarioaraguaia","todas"],
+    ["t18.jpg","aruanarioaraguaia","todas"],
+    ["t19.jpg","aruanarioaraguaia","todas"],
+    ["t20.jpg","aruanarioaraguaia","todas"],
+    ["t21.jpg","aruanarioaraguaia","todas"],
+    ["t22.jpg","aruanarioaraguaia","todas"],
+    ["t25.jpg","aruanarioaraguaia","todas"],
+    ["t26.jpg","aruanarioaraguaia","todas"],
+    ["t29.jpg","rioaraguaiabandeirante","todas"],
+    ["t30.jpg","rioaraguaiabandeirante","todas"],
+    ["t31.jpg","rioaraguaiabandeirante","todas"],
+    ["s01.jpg","aruana360","seca"],
+    ["s02.jpg","luizalves.la","seca"],
+    ["s03.jpg","luizalves.la","seca"],
+    ["s04.jpg","luizalves.la","seca"],
+    ["s05.jpg","aruanarioaraguaia","seca"],
+    ["s06.jpg","aruanarioaraguaia","seca"],
+    ["s07.jpg","aruanarioaraguaia","seca"],
+    ["s08.jpg","aruanarioaraguaia","seca"],
+    ["s09.jpg","rioaraguaiabandeirante","seca"],
+    ["s10.jpg","rioaraguaiabandeirante","seca"],
+    ["s11.jpg","rioaraguaiabandeirante","seca"],
+    ["s12.jpg","rioaraguaiabandeirante","seca"],
+    ["s13.jpg","rioaraguaiabandeirante","seca"],
+    ["s14.jpg","rioaraguaiabandeirante","seca"],
+    ["s15.jpg","rioaraguaiabandeirante","seca"],
+    ["s16.jpg","rioaraguaiabandeirante","seca"],
+    ["c01.jpg","luizalves.la","cheia"],
+    ["c02.jpg","luizalves.la","cheia"],
+    ["c03.jpg","luizalves.la","cheia"],
+    ["c04.jpg","luizalves.la","cheia"],
+    ["c05.jpg","luizalves.la","cheia"],
+    ["c06.jpg","luizalves.la","cheia"],
+    ["c07.jpg","luizalves.la","cheia"],
+    ["c08.jpg","rioaraguaiabandeirante","cheia"],
+    ["c09.jpg","rioaraguaiabandeirante","cheia"],
+    ["c10.jpg","rioaraguaiabandeirante","cheia"]
+  ];
+  var mes = +new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo", month: "numeric" }).format(new Date());
+  var estacao = (mes >= 5 && mes <= 10) ? "seca" : "cheia";
+  var ultima = null;
+  try { ultima = localStorage.getItem("fotoTopo"); } catch (e) {}
+  var opcoes = FOTOS.filter(function (f) { return (f[2] === "todas" || f[2] === estacao) && f[0] !== ultima; });
+  var f = opcoes[Math.floor(Math.random() * opcoes.length)];
+  try { localStorage.setItem("fotoTopo", f[0]); } catch (e) {}
+  document.getElementById("inicio").style.setProperty("--foto", 'url("img/topo/' + f[0] + '")');
+  document.getElementById("credito-topo").textContent = "Foto: @" + f[1];
+})();
+</script>
 
 <!-- Faixa da estação: muda sozinha (Piracema x temporada) -->
 <div id="faixa" class="faixa"></div>
