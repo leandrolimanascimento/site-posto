@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Baskerville:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
 
@@ -39,68 +39,74 @@
 // Foto do topo: sorteia uma a cada abertura, sem repetir a da visita anterior.
 // Estação pelo mês de Brasília: cheia = novembro a abril; seca = maio a outubro.
 // Entram as fotos "todas" (pôr do sol, aves, fauna) + as da estação do momento.
-// Para incluir foto nova: salvar em img/topo/ e acrescentar aqui [arquivo, perfil do crédito, estação].
+// Para incluir foto nova: salvar em img/topo/ e acrescentar aqui [arquivo, perfil do crédito, estação, largura, altura em pixels].
 (function () {
   var FOTOS = [
-    ["t01.jpg","aruana360","todas"],
-    ["t02.jpg","aruana360","todas"],
-    ["t03.jpg","aruana360","todas"],
-    ["t04.jpg","aruana360","todas"],
-    ["t05.jpg","aruana360","todas"],
-    ["t06.jpg","aruana360","todas"],
-    ["t07.jpg","aruana360","todas"],
-    ["t08.jpg","aruana360","todas"],
-    ["t09.jpg","luizalves.la","todas"],
-    ["t10.jpg","luizalves.la","todas"],
-    ["t11.jpg","luizalves.la","todas"],
-    ["t12.jpg","luizalves.la","todas"],
-    ["t13.jpg","luizalves.la","todas"],
-    ["t14.jpg","luizalves.la","todas"],
-    ["t15.jpg","luizalves.la","todas"],
-    ["t16.jpg","luizalves.la","todas"],
-    ["t17.jpg","aruanarioaraguaia","todas"],
-    ["t18.jpg","aruanarioaraguaia","todas"],
-    ["t19.jpg","aruanarioaraguaia","todas"],
-    ["t20.jpg","aruanarioaraguaia","todas"],
-    ["t21.jpg","aruanarioaraguaia","todas"],
-    ["t22.jpg","aruanarioaraguaia","todas"],
-    ["t25.jpg","aruanarioaraguaia","todas"],
-    ["t26.jpg","aruanarioaraguaia","todas"],
-    ["t29.jpg","rioaraguaiabandeirante","todas"],
-    ["t30.jpg","rioaraguaiabandeirante","todas"],
-    ["t31.jpg","rioaraguaiabandeirante","todas"],
-    ["s01.jpg","aruana360","seca"],
-    ["s02.jpg","luizalves.la","seca"],
-    ["s03.jpg","luizalves.la","seca"],
-    ["s04.jpg","luizalves.la","seca"],
-    ["s05.jpg","aruanarioaraguaia","seca"],
-    ["s06.jpg","aruanarioaraguaia","seca"],
-    ["s07.jpg","aruanarioaraguaia","seca"],
-    ["s08.jpg","aruanarioaraguaia","seca"],
-    ["s09.jpg","rioaraguaiabandeirante","seca"],
-    ["s10.jpg","rioaraguaiabandeirante","seca"],
-    ["s11.jpg","rioaraguaiabandeirante","seca"],
-    ["s12.jpg","rioaraguaiabandeirante","seca"],
-    ["s13.jpg","rioaraguaiabandeirante","seca"],
-    ["s14.jpg","rioaraguaiabandeirante","seca"],
-    ["s15.jpg","rioaraguaiabandeirante","seca"],
-    ["s16.jpg","rioaraguaiabandeirante","seca"],
-    ["c01.jpg","luizalves.la","cheia"],
-    ["c02.jpg","luizalves.la","cheia"],
-    ["c03.jpg","luizalves.la","cheia"],
-    ["c04.jpg","luizalves.la","cheia"],
-    ["c05.jpg","luizalves.la","cheia"],
-    ["c06.jpg","luizalves.la","cheia"],
-    ["c07.jpg","luizalves.la","cheia"],
-    ["c08.jpg","rioaraguaiabandeirante","cheia"],
-    ["c09.jpg","rioaraguaiabandeirante","cheia"],
-    ["c10.jpg","rioaraguaiabandeirante","cheia"]
+    ["t01.jpg","aruana360","todas",1080,1920],
+    ["t02.jpg","aruana360","todas",1440,1920],
+    ["t03.jpg","aruana360","todas",1342,1678],
+    ["t04.jpg","aruana360","todas",1440,1920],
+    ["t05.jpg","aruana360","todas",1920,1440],
+    ["t06.jpg","aruana360","todas",1620,1080],
+    ["t07.jpg","aruana360","todas",1080,1350],
+    ["t08.jpg","aruana360","todas",1080,1349],
+    ["t09.jpg","luizalves.la","todas",1284,1562],
+    ["t10.jpg","luizalves.la","todas",1440,1440],
+    ["t11.jpg","luizalves.la","todas",1440,1800],
+    ["t12.jpg","luizalves.la","todas",1080,1920],
+    ["t13.jpg","luizalves.la","todas",1080,1080],
+    ["t14.jpg","luizalves.la","todas",1080,1080],
+    ["t15.jpg","luizalves.la","todas",1440,960],
+    ["t16.jpg","luizalves.la","todas",1440,1440],
+    ["t17.jpg","aruanarioaraguaia","todas",1080,1080],
+    ["t18.jpg","aruanarioaraguaia","todas",1161,1161],
+    ["t19.jpg","aruanarioaraguaia","todas",1289,1129],
+    ["t20.jpg","aruanarioaraguaia","todas",1080,1920],
+    ["t21.jpg","aruanarioaraguaia","todas",1080,1080],
+    ["t22.jpg","aruanarioaraguaia","todas",1080,720],
+    ["t25.jpg","aruanarioaraguaia","todas",1080,1080],
+    ["t26.jpg","aruanarioaraguaia","todas",1080,1080],
+    ["t29.jpg","rioaraguaiabandeirante","todas",1440,1920],
+    ["t30.jpg","rioaraguaiabandeirante","todas",1440,1920],
+    ["t31.jpg","rioaraguaiabandeirante","todas",1440,1481],
+    ["s01.jpg","aruana360","seca",1920,1920],
+    ["s02.jpg","luizalves.la","seca",1440,810],
+    ["s03.jpg","luizalves.la","seca",1440,808],
+    ["s04.jpg","luizalves.la","seca",1440,1800],
+    ["s05.jpg","aruanarioaraguaia","seca",1080,1920],
+    ["s06.jpg","aruanarioaraguaia","seca",1080,1920],
+    ["s07.jpg","aruanarioaraguaia","seca",1914,1080],
+    ["s08.jpg","aruanarioaraguaia","seca",1080,1350],
+    ["s09.jpg","rioaraguaiabandeirante","seca",1320,1760],
+    ["s10.jpg","rioaraguaiabandeirante","seca",1080,1920],
+    ["s11.jpg","rioaraguaiabandeirante","seca",1280,720],
+    ["s12.jpg","rioaraguaiabandeirante","seca",1440,1440],
+    ["s13.jpg","rioaraguaiabandeirante","seca",1150,1150],
+    ["s14.jpg","rioaraguaiabandeirante","seca",1440,1672],
+    ["s15.jpg","rioaraguaiabandeirante","seca",1440,1920],
+    ["s16.jpg","rioaraguaiabandeirante","seca",1248,1248],
+    ["c01.jpg","luizalves.la","cheia",1080,1920],
+    ["c02.jpg","luizalves.la","cheia",1082,1920],
+    ["c03.jpg","luizalves.la","cheia",1080,1920],
+    ["c04.jpg","luizalves.la","cheia",1080,1920],
+    ["c05.jpg","luizalves.la","cheia",1440,1080],
+    ["c06.jpg","luizalves.la","cheia",1412,739],
+    ["c07.jpg","luizalves.la","cheia",1440,811],
+    ["c08.jpg","rioaraguaiabandeirante","cheia",1440,1920],
+    ["c09.jpg","rioaraguaiabandeirante","cheia",1440,1920],
+    ["c10.jpg","rioaraguaiabandeirante","cheia",1200,900]
   ];
   var mes = +new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo", month: "numeric" }).format(new Date());
   var estacao = (mes >= 5 && mes <= 10) ? "seca" : "cheia";
   var ultima = null;
   try { ultima = localStorage.getItem("fotoTopo"); } catch (e) {}
   var opcoes = FOTOS.filter(function (f) { return (f[2] === "todas" || f[2] === estacao) && f[0] !== ultima; });
+  // Nitidez: a foto cobre o topo inteiro (cover). Se precisar ser ampliada mais de 15%
+  // para isso (foto vertical ou pequena numa tela larga), fica borrada e sai do sorteio.
+  // Se nenhuma servir, sorteia entre todas da estação, como antes.
+  var caixa = document.getElementById("inicio").getBoundingClientRect();
+  var nitidas = opcoes.filter(function (f) { return Math.max(caixa.width / f[3], caixa.height / f[4]) <= 1.15; });
+  if (nitidas.length) opcoes = nitidas;
   var f = opcoes[Math.floor(Math.random() * opcoes.length)];
   try { localStorage.setItem("fotoTopo", f[0]); } catch (e) {}
   document.getElementById("inicio").style.setProperty("--foto", 'url("img/topo/' + f[0] + '")');
@@ -153,6 +159,6 @@
   </div>
 </footer>
 
-<script src="app.js?v=1"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

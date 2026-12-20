@@ -3,6 +3,8 @@
   --verde-pescador:#13B29E; --azul-rio:#32B4E8; --laranja-sol:#F4A11D; --azul-claro:#69CCE3;
   --amarelo-sol:#FAF16E; --verde-agua:#BEE0CF; --preto:#1A1A1A; --cinza:#5F6B6D; --branco:#fff;
   --suave:#EEF7F2; --vermelho:#D64545;
+  /* Tons escurecidos para texto: contraste mínimo 4,5:1 (WCAG AA) com branco */
+  --verde-escuro:#0D7F71; --azul-escuro:#17739A;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
@@ -15,7 +17,7 @@ a{color:inherit}
 .topo-logo img{height:52px;display:block}
 .topo nav{display:flex;gap:22px}
 .topo nav a{text-decoration:none;font-weight:600;font-size:15px;color:var(--preto)}
-.topo nav a:hover{color:var(--verde-pescador)}
+.topo nav a:hover{color:var(--verde-escuro)}
 
 .hero{position:relative;min-height:min(78vh,720px);display:flex;align-items:center;padding:60px 5vw;
   background:linear-gradient(90deg,rgba(0,0,0,.62),rgba(0,0,0,.25) 60%,rgba(0,0,0,0)),var(--foto,url(img/topo/t02.jpg)) center 60%/cover;color:#fff}
@@ -30,17 +32,17 @@ a{color:inherit}
 .btn:hover{transform:translateY(-2px)}
 .btn-sol{background:var(--laranja-sol);color:var(--preto)}
 .btn-claro{background:rgba(255,255,255,.16);border:2px solid #fff;color:#fff}
-.btn-verde{background:var(--verde-pescador);color:#fff}
-.btn-claro-verde{border:2px solid var(--verde-pescador);color:var(--verde-pescador)}
+.btn-verde{background:var(--verde-escuro);color:#fff}
+.btn-claro-verde{border:2px solid var(--verde-escuro);color:var(--verde-escuro)}
 
 .faixa{padding:16px 5vw;font-weight:600;display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:center;text-align:center}
-.faixa.piracema{background:var(--azul-rio);color:#fff}
+.faixa.piracema{background:var(--azul-escuro);color:#fff}
 .faixa.temporada{background:var(--amarelo-sol);color:var(--preto)}
 .faixa .num{font-family:"Libre Baskerville",Georgia,serif;font-size:28px}
 
 .sec{padding:72px 5vw}
 .sec-suave{background:var(--suave)}
-.sec h2{font-size:clamp(26px,3.2vw,36px);color:var(--verde-pescador)}
+.sec h2{font-size:clamp(26px,3.2vw,36px);color:var(--verde-escuro)}
 .sec-sub{color:var(--cinza);margin:0 0 30px}
 .grade3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
 .centro{text-align:center;margin-top:30px}
@@ -72,7 +74,7 @@ a{color:inherit}
 .nov div{padding:14px 16px}
 .nov h3{font-size:16px;margin:0 0 4px}
 .nov p{margin:0;font-size:14px;color:var(--cinza)}
-.nov .data{font-size:12px;color:var(--verde-pescador);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.nov .data{font-size:12px;color:var(--verde-escuro);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
 .nov .selo{display:inline-block;background:var(--laranja-sol);color:var(--preto);font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;margin-left:6px}
 
 .contato{background:#fff;border-radius:16px;padding:22px}
@@ -87,7 +89,8 @@ a{color:inherit}
   .topo nav a{font-size:13px}
   .topo-logo img{height:40px}
   .topo nav a[href="#contato"]{display:none}
-  .hero{min-height:min(82vh,700px);
+  /* topo mais baixo no celular: os cartões das unidades aparecem mais cedo */
+  .hero{min-height:0;padding:40px 5vw 44px;
     background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.35) 70%,rgba(0,0,0,.15)),var(--foto,url(img/topo/t02.jpg)) center 60%/cover}
   .hero-sub{font-size:16px}
   .sec{padding:52px 5vw}
