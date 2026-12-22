@@ -1,0 +1,5 @@
+# GitHub Pages: o que NÃO vai para o site público
+exclude:
+  - ferramentas
+  - LEIA-ME.md
+  - previa_*.jpg

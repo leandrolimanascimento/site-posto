@@ -1,0 +1,50 @@
+# Conferências automáticas do site (rodam no GitHub, sem custo e sem IA).
+# Se algo falhar, o GitHub manda e-mail para o dono do repositório.
+#  - a cada envio (push): valida novidades.json e as fotos do topo (ferramentas/validar.py)
+#  - todo dia às 07:30 (Brasília): confere se o site e o cadeado (HTTPS) estão no ar
+name: Conferir site
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "30 10 * * *"   # 10:30 UTC = 07:30 em Brasília
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  arquivos:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet pillow
+      - name: Validar novidades e fotos do topo
+        run: python -I ferramentas/validar.py
+
+  site-no-ar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Página principal responde
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' https://www.postodopescador.com.br/)
+          echo "https://www → $code"; test "$code" = 200
+      - name: Endereços sem www e sem https levam ao site
+        run: |
+          for u in http://www.postodopescador.com.br/ http://postodopescador.com.br/ https://postodopescador.com.br/; do
+            final=$(curl -s -L -o /dev/null -w '%{http_code} %{url_effective}' "$u")
+            echo "$u → $final"
+            test "$final" = "200 https://www.postodopescador.com.br/"
+          done
+      - name: Novidades carregam
+        run: curl -sf https://www.postodopescador.com.br/novidades.json | python3 -c "import json,sys; d=json.load(sys.stdin); print(len(d['itens']), 'novidades')"
+      - name: Certificado HTTPS vale por mais de 14 dias
+        run: |
+          fim=$(echo | openssl s_client -connect www.postodopescador.com.br:443 -servername www.postodopescador.com.br 2>/dev/null | openssl x509 -noout -enddate | cut -d= -f2)
+          dias=$(( ($(date -d "$fim" +%s) - $(date +%s)) / 86400 ))
+          echo "Certificado vence em $fim ($dias dias)"; test "$dias" -gt 14
